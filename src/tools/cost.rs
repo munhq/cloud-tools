@@ -2,7 +2,7 @@ use anyhow::{Context, Result};
 use chrono::{NaiveDate, Utc};
 use rmcp::{
     handler::server::{router::tool::ToolRouter, wrapper::Parameters},
-    model::{Implementation, ServerCapabilities, ServerInfo},
+    model::{Implementation, ServerCapabilities, ServerConfig},
     schemars, tool, tool_handler, tool_router, ServerHandler,
 };
 use serde::Deserialize;
@@ -1687,8 +1687,8 @@ const SERVER_INSTRUCTIONS: &str = "Multi-cloud cost, inventory and waste analysi
 
 #[tool_handler]
 impl ServerHandler for CloudTools {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             // Without this, rmcp answers the handshake with its own crate name
             // and version, so every client, the Smithery tool card and the
             // .mcpb bundle all report the server as "rmcp 1.1.1". The name is

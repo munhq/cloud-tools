@@ -1,1 +1,4 @@
 cargo_env = true
+
+[buildscript]
+run = false

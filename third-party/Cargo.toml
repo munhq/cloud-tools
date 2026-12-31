@@ -21,7 +21,7 @@ hmac = { version = "=0.12.1", default-features = false, features = [] }
 jsonwebtoken = { version = "=10.3.0", default-features = false, features = ["default", "pem", "simple_asn1", "use_pem"] }
 quick-xml = { version = "=0.37.5", default-features = false, features = ["default"] }
 reqwest = { version = "=0.12.28", default-features = false, features = ["__rustls", "__rustls-ring", "__tls", "json", "rustls-tls", "rustls-tls-webpki-roots", "rustls-tls-webpki-roots-no-provider"] }
-rmcp = { version = "=1.1.1", default-features = false, features = ["__reqwest", "base64", "default", "macros", "reqwest", "schemars", "server", "server-side-http", "tower", "transport-async-rw", "transport-io", "transport-streamable-http-server", "transport-streamable-http-server-session", "transport-worker", "uuid"] }
+rmcp = { version = "=3.17.1", default-features = false, features = ["__reqwest", "base64", "chrono", "default", "macros", "reqwest", "schemars", "server", "server-side-http", "skill-digest", "tower", "transport-async-rw", "transport-io", "transport-streamable-http-server", "transport-streamable-http-server-session", "transport-worker", "uuid"] }
 serde = { version = "=1.0.230", default-features = false, features = ["alloc", "default", "derive", "rc", "serde_derive", "std"] }
 serde_json = { version = "=1.0.157", default-features = false, features = ["alloc", "default", "raw_value", "std"] }
 sha1 = { version = "=0.10.6", default-features = false, features = ["default", "std"] }
