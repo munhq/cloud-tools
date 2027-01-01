@@ -3849,34 +3849,34 @@ alias(
 )
 
 http_archive(
-    name = "jsonwebtoken-10.3.0.crate",
-    sha256 = "0529410abe238729a60b108898784df8984c87f6054c9c4fcacc47e4803c1ce1",
-    size_bytes = 64989,
-    strip_prefix = "jsonwebtoken-10.3.0",
-    urls = ["https://static.crates.io/crates/jsonwebtoken/10.3.0/download"],
+    name = "jsonwebtoken-10.4.0.crate",
+    sha256 = "eba32bfb4ffdeaca3e34431072faf01745c9b26d25504aa7a6cf5684334fc4fc",
+    size_bytes = 65301,
+    strip_prefix = "jsonwebtoken-10.4.0",
+    urls = ["https://static.crates.io/crates/jsonwebtoken/10.4.0/download"],
     visibility = [],
 )
 
 cargo.rust_library(
     name = "jsonwebtoken-10",
-    srcs = [":jsonwebtoken-10.3.0.crate"],
+    srcs = [":jsonwebtoken-10.4.0.crate"],
     crate = "jsonwebtoken",
-    crate_root = "jsonwebtoken-10.3.0.crate/src/lib.rs",
+    crate_root = "jsonwebtoken-10.4.0.crate/src/lib.rs",
     edition = "2024",
     env = {
         "CARGO_BIN_NAME": "jsonwebtoken",
         "CARGO_CRATE_NAME": "jsonwebtoken",
-        "CARGO_MANIFEST_DIR": "jsonwebtoken-10.3.0.crate",
+        "CARGO_MANIFEST_DIR": "jsonwebtoken-10.4.0.crate",
         "CARGO_PKG_AUTHORS": "Vincent Prouillet <hello@vincentprouillet.com>",
         "CARGO_PKG_DESCRIPTION": "Create and decode JWTs in a strongly typed way.",
         "CARGO_PKG_HOMEPAGE": "https://github.com/Keats/jsonwebtoken",
         "CARGO_PKG_NAME": "jsonwebtoken",
         "CARGO_PKG_README": "README.md",
         "CARGO_PKG_REPOSITORY": "https://github.com/Keats/jsonwebtoken",
-        "CARGO_PKG_RUST_VERSION": "1.85.0",
-        "CARGO_PKG_VERSION": "10.3.0",
+        "CARGO_PKG_RUST_VERSION": "1.88.0",
+        "CARGO_PKG_VERSION": "10.4.0",
         "CARGO_PKG_VERSION_MAJOR": "10",
-        "CARGO_PKG_VERSION_MINOR": "3",
+        "CARGO_PKG_VERSION_MINOR": "4",
         "CARGO_PKG_VERSION_PATCH": "0",
         "CARGO_PKG_VERSION_PRE": "",
     },
@@ -3894,6 +3894,7 @@ cargo.rust_library(
         ":serde_json-1",
         ":signature-2",
         ":simple_asn1-0.6",
+        ":zeroize-1",
     ],
 )
 
@@ -7514,11 +7515,14 @@ cargo.rust_library(
     },
     features = [
         "clone-impls",
+        "default",
+        "derive",
         "extra-traits",
         "full",
         "parsing",
         "printing",
         "proc-macro",
+        "visit",
         "visit-mut",
     ],
     visibility = [],
@@ -9682,8 +9686,52 @@ cargo.rust_library(
     features = [
         "alloc",
         "default",
+        "derive",
+        "zeroize_derive",
     ],
     visibility = [],
+    deps = [":zeroize_derive-1"],
+)
+
+http_archive(
+    name = "zeroize_derive-1.5.0.crate",
+    sha256 = "3c50655cbb0fe3fc43170059e702f1ce5e19b84cec58dc87b037a09935c2f328",
+    size_bytes = 12034,
+    strip_prefix = "zeroize_derive-1.5.0",
+    urls = ["https://static.crates.io/crates/zeroize_derive/1.5.0/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "zeroize_derive-1",
+    srcs = [":zeroize_derive-1.5.0.crate"],
+    crate = "zeroize_derive",
+    crate_root = "zeroize_derive-1.5.0.crate/src/lib.rs",
+    edition = "2024",
+    env = {
+        "CARGO_BIN_NAME": "zeroize_derive",
+        "CARGO_CRATE_NAME": "zeroize_derive",
+        "CARGO_MANIFEST_DIR": "zeroize_derive-1.5.0.crate",
+        "CARGO_PKG_AUTHORS": "The RustCrypto Project Developers",
+        "CARGO_PKG_DESCRIPTION": "Custom derive support for zeroize",
+        "CARGO_PKG_HOMEPAGE": "",
+        "CARGO_PKG_NAME": "zeroize_derive",
+        "CARGO_PKG_README": "README.md",
+        "CARGO_PKG_REPOSITORY": "https://github.com/RustCrypto/utils",
+        "CARGO_PKG_RUST_VERSION": "1.85",
+        "CARGO_PKG_VERSION": "1.5.0",
+        "CARGO_PKG_VERSION_MAJOR": "1",
+        "CARGO_PKG_VERSION_MINOR": "5",
+        "CARGO_PKG_VERSION_PATCH": "0",
+        "CARGO_PKG_VERSION_PRE": "",
+    },
+    proc_macro = True,
+    visibility = [],
+    deps = [
+        ":proc-macro2-1",
+        ":quote-1",
+        ":syn-2",
+    ],
 )
 
 http_archive(
