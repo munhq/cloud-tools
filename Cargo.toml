@@ -24,7 +24,7 @@ http = ["dep:axum"]
 tokio = { version = "1.55.1", features = ["rt-multi-thread", "macros"] }
 
 # HTTP client
-reqwest = { version = "0.12.28", default-features = false, features = ["json", "rustls-tls"] }
+reqwest = { version = "0.13.6", default-features = false, features = ["form", "json", "query", "rustls"] }
 
 # Serialization
 serde = { version = "1.0.230", features = ["derive"] }
@@ -48,8 +48,8 @@ rmcp = { version = "3.5.1", optional = true, features = [
 ] }
 
 # AWS SigV4 signing (pure Rust, no OpenSSL)
-hmac = "0.12.1"
-sha2 = "0.10.9"
+hmac = "0.13.0"
+sha2 = "0.11.3"
 sha1 = "0.10.6"
 hex = "0.4.3"
 
@@ -57,7 +57,7 @@ hex = "0.4.3"
 jsonwebtoken = "10.4.0"
 
 # Time
-chrono = { version = "0.4.45", features = ["serde"] }
+chrono = { version = "0.4.46", features = ["serde"] }
 
 # URL encoding (AWS Query API form params)
 urlencoding = "2.1.3"

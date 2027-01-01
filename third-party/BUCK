@@ -868,24 +868,24 @@ alias(
 )
 
 http_archive(
-    name = "chrono-0.4.45.crate",
-    sha256 = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327",
-    size_bytes = 240866,
-    strip_prefix = "chrono-0.4.45",
-    urls = ["https://static.crates.io/crates/chrono/0.4.45/download"],
+    name = "chrono-0.4.46.crate",
+    sha256 = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb",
+    size_bytes = 243767,
+    strip_prefix = "chrono-0.4.46",
+    urls = ["https://static.crates.io/crates/chrono/0.4.46/download"],
     visibility = [],
 )
 
 cargo.rust_library(
     name = "chrono-0.4",
-    srcs = [":chrono-0.4.45.crate"],
+    srcs = [":chrono-0.4.46.crate"],
     crate = "chrono",
-    crate_root = "chrono-0.4.45.crate/src/lib.rs",
+    crate_root = "chrono-0.4.46.crate/src/lib.rs",
     edition = "2021",
     env = {
         "CARGO_BIN_NAME": "chrono",
         "CARGO_CRATE_NAME": "chrono",
-        "CARGO_MANIFEST_DIR": "chrono-0.4.45.crate",
+        "CARGO_MANIFEST_DIR": "chrono-0.4.46.crate",
         "CARGO_PKG_AUTHORS": "",
         "CARGO_PKG_DESCRIPTION": "Date and time library for Rust",
         "CARGO_PKG_HOMEPAGE": "https://github.com/chronotope/chrono",
@@ -893,10 +893,10 @@ cargo.rust_library(
         "CARGO_PKG_README": "README.md",
         "CARGO_PKG_REPOSITORY": "https://github.com/chronotope/chrono",
         "CARGO_PKG_RUST_VERSION": "1.62.0",
-        "CARGO_PKG_VERSION": "0.4.45",
+        "CARGO_PKG_VERSION": "0.4.46",
         "CARGO_PKG_VERSION_MAJOR": "0",
         "CARGO_PKG_VERSION_MINOR": "4",
-        "CARGO_PKG_VERSION_PATCH": "45",
+        "CARGO_PKG_VERSION_PATCH": "46",
         "CARGO_PKG_VERSION_PRE": "",
     },
     features = [
@@ -975,6 +975,41 @@ cargo.rust_library(
     },
     visibility = [],
     deps = [":cc-1"],
+)
+
+http_archive(
+    name = "cmov-0.5.4.crate",
+    sha256 = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a",
+    size_bytes = 27367,
+    strip_prefix = "cmov-0.5.4",
+    urls = ["https://static.crates.io/crates/cmov/0.5.4/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "cmov-0.5",
+    srcs = [":cmov-0.5.4.crate"],
+    crate = "cmov",
+    crate_root = "cmov-0.5.4.crate/src/lib.rs",
+    edition = "2024",
+    env = {
+        "CARGO_BIN_NAME": "cmov",
+        "CARGO_CRATE_NAME": "cmov",
+        "CARGO_MANIFEST_DIR": "cmov-0.5.4.crate",
+        "CARGO_PKG_AUTHORS": "RustCrypto Developers",
+        "CARGO_PKG_DESCRIPTION": "Conditional move CPU intrinsics which are guaranteed on major platforms (ARM32/ARM64, x86/x86_64,\nRISC-V) to execute in constant-time and not be rewritten as branches by the compiler. Provides\nwrappers for the CMOV family of instructions on x86/x86_64 and CSEL on AArch64, along with a\nportable \"best-effort\" pure Rust fallback implementation.\n",
+        "CARGO_PKG_HOMEPAGE": "",
+        "CARGO_PKG_NAME": "cmov",
+        "CARGO_PKG_README": "README.md",
+        "CARGO_PKG_REPOSITORY": "https://github.com/RustCrypto/utils",
+        "CARGO_PKG_RUST_VERSION": "1.85",
+        "CARGO_PKG_VERSION": "0.5.4",
+        "CARGO_PKG_VERSION_MAJOR": "0",
+        "CARGO_PKG_VERSION_MINOR": "5",
+        "CARGO_PKG_VERSION_PATCH": "4",
+        "CARGO_PKG_VERSION_PRE": "",
+    },
+    visibility = [],
 )
 
 http_archive(
@@ -1257,6 +1292,42 @@ cargo.rust_library(
 )
 
 http_archive(
+    name = "ctutils-0.4.9.crate",
+    sha256 = "46e5308b8efe0682b61acf9a49226e64aadfad52dfe9d6e21566550b0bc3ae13",
+    size_bytes = 39270,
+    strip_prefix = "ctutils-0.4.9",
+    urls = ["https://static.crates.io/crates/ctutils/0.4.9/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "ctutils-0.4",
+    srcs = [":ctutils-0.4.9.crate"],
+    crate = "ctutils",
+    crate_root = "ctutils-0.4.9.crate/src/lib.rs",
+    edition = "2024",
+    env = {
+        "CARGO_BIN_NAME": "ctutils",
+        "CARGO_CRATE_NAME": "ctutils",
+        "CARGO_MANIFEST_DIR": "ctutils-0.4.9.crate",
+        "CARGO_PKG_AUTHORS": "RustCrypto Developers",
+        "CARGO_PKG_DESCRIPTION": "Constant-time utility library with selection and equality testing support targeting cryptographic\napplications. Supports `const fn` where appropriate. Built on the `cmov` crate which provides\narchitecture-specific predication intrinsics. Heavily inspired by the `subtle` crate.\n",
+        "CARGO_PKG_HOMEPAGE": "",
+        "CARGO_PKG_NAME": "ctutils",
+        "CARGO_PKG_README": "README.md",
+        "CARGO_PKG_REPOSITORY": "https://github.com/RustCrypto/utils",
+        "CARGO_PKG_RUST_VERSION": "1.87",
+        "CARGO_PKG_VERSION": "0.4.9",
+        "CARGO_PKG_VERSION_MAJOR": "0",
+        "CARGO_PKG_VERSION_MINOR": "4",
+        "CARGO_PKG_VERSION_PATCH": "9",
+        "CARGO_PKG_VERSION_PRE": "",
+    },
+    visibility = [],
+    deps = [":cmov-0.5"],
+)
+
+http_archive(
     name = "darling-0.24.1.crate",
     sha256 = "ed17f5901b6630b993ca003def43f2f8ef4014fc13b047b57aad617ff32bc2ec",
     size_bytes = 51607,
@@ -1459,15 +1530,12 @@ cargo.rust_library(
         "block-buffer",
         "core-api",
         "default",
-        "mac",
         "std",
-        "subtle",
     ],
     visibility = [],
     deps = [
         ":block-buffer-0.10",
         ":crypto-common-0.1",
-        ":subtle-2",
     ],
 )
 
@@ -1507,6 +1575,7 @@ cargo.rust_library(
         "alloc",
         "block-api",
         "default",
+        "mac",
         "oid",
     ],
     named_deps = {
@@ -1516,6 +1585,7 @@ cargo.rust_library(
     deps = [
         ":block-buffer-0.12",
         ":const-oid-0.10",
+        ":ctutils-0.4",
     ],
 )
 
@@ -2272,57 +2342,6 @@ buildscript_run(
 )
 
 http_archive(
-    name = "getrandom-0.2.17.crate",
-    sha256 = "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0",
-    size_bytes = 40780,
-    strip_prefix = "getrandom-0.2.17",
-    urls = ["https://static.crates.io/crates/getrandom/0.2.17/download"],
-    visibility = [],
-)
-
-cargo.rust_library(
-    name = "getrandom-0.2",
-    srcs = [":getrandom-0.2.17.crate"],
-    crate = "getrandom",
-    crate_root = "getrandom-0.2.17.crate/src/lib.rs",
-    edition = "2018",
-    env = {
-        "CARGO_BIN_NAME": "getrandom",
-        "CARGO_CRATE_NAME": "getrandom",
-        "CARGO_MANIFEST_DIR": "getrandom-0.2.17.crate",
-        "CARGO_PKG_AUTHORS": "The Rand Project Developers",
-        "CARGO_PKG_DESCRIPTION": "A small cross-platform library for retrieving random data from system source",
-        "CARGO_PKG_HOMEPAGE": "",
-        "CARGO_PKG_NAME": "getrandom",
-        "CARGO_PKG_README": "README.md",
-        "CARGO_PKG_REPOSITORY": "https://github.com/rust-random/getrandom",
-        "CARGO_PKG_RUST_VERSION": "",
-        "CARGO_PKG_VERSION": "0.2.17",
-        "CARGO_PKG_VERSION_MAJOR": "0",
-        "CARGO_PKG_VERSION_MINOR": "2",
-        "CARGO_PKG_VERSION_PATCH": "17",
-        "CARGO_PKG_VERSION_PRE": "",
-    },
-    features = ["std"],
-    platform = {
-        "linux-arm64": dict(
-            deps = [":libc-0.2"],
-        ),
-        "linux-x86_64": dict(
-            deps = [":libc-0.2"],
-        ),
-        "macos-arm64": dict(
-            deps = [":libc-0.2"],
-        ),
-        "macos-x86_64": dict(
-            deps = [":libc-0.2"],
-        ),
-    },
-    visibility = [],
-    deps = [":cfg-if-1"],
-)
-
-http_archive(
     name = "getrandom-0.4.3.crate",
     sha256 = "300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099",
     size_bytes = 52437,
@@ -2522,44 +2541,44 @@ cargo.rust_library(
 
 alias(
     name = "hmac",
-    actual = ":hmac-0.12",
+    actual = ":hmac-0.13",
     visibility = ["PUBLIC"],
 )
 
 http_archive(
-    name = "hmac-0.12.1.crate",
-    sha256 = "6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e",
-    size_bytes = 42657,
-    strip_prefix = "hmac-0.12.1",
-    urls = ["https://static.crates.io/crates/hmac/0.12.1/download"],
+    name = "hmac-0.13.0.crate",
+    sha256 = "6303bc9732ae41b04cb554b844a762b4115a61bfaa81e3e83050991eeb56863f",
+    size_bytes = 45167,
+    strip_prefix = "hmac-0.13.0",
+    urls = ["https://static.crates.io/crates/hmac/0.13.0/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "hmac-0.12",
-    srcs = [":hmac-0.12.1.crate"],
+    name = "hmac-0.13",
+    srcs = [":hmac-0.13.0.crate"],
     crate = "hmac",
-    crate_root = "hmac-0.12.1.crate/src/lib.rs",
-    edition = "2018",
+    crate_root = "hmac-0.13.0.crate/src/lib.rs",
+    edition = "2024",
     env = {
         "CARGO_BIN_NAME": "hmac",
         "CARGO_CRATE_NAME": "hmac",
-        "CARGO_MANIFEST_DIR": "hmac-0.12.1.crate",
+        "CARGO_MANIFEST_DIR": "hmac-0.13.0.crate",
         "CARGO_PKG_AUTHORS": "RustCrypto Developers",
         "CARGO_PKG_DESCRIPTION": "Generic implementation of Hash-based Message Authentication Code (HMAC)",
         "CARGO_PKG_HOMEPAGE": "",
         "CARGO_PKG_NAME": "hmac",
         "CARGO_PKG_README": "README.md",
         "CARGO_PKG_REPOSITORY": "https://github.com/RustCrypto/MACs",
-        "CARGO_PKG_RUST_VERSION": "",
-        "CARGO_PKG_VERSION": "0.12.1",
+        "CARGO_PKG_RUST_VERSION": "1.85",
+        "CARGO_PKG_VERSION": "0.13.0",
         "CARGO_PKG_VERSION_MAJOR": "0",
-        "CARGO_PKG_VERSION_MINOR": "12",
-        "CARGO_PKG_VERSION_PATCH": "1",
+        "CARGO_PKG_VERSION_MINOR": "13",
+        "CARGO_PKG_VERSION_PATCH": "0",
         "CARGO_PKG_VERSION_PRE": "",
     },
     visibility = [],
-    deps = [":digest-0.10"],
+    deps = [":digest-0.11"],
 )
 
 http_archive(
@@ -2947,10 +2966,7 @@ cargo.rust_library(
     features = [
         "aws-lc-rs",
         "http1",
-        "ring",
         "tls12",
-        "webpki-roots",
-        "webpki-tokio",
     ],
     visibility = [],
     deps = [
@@ -2961,29 +2977,28 @@ cargo.rust_library(
         ":tokio-1",
         ":tokio-rustls-0.26",
         ":tower-service-0.3",
-        ":webpki-roots-1",
     ],
 )
 
 http_archive(
-    name = "hyper-util-0.1.21.crate",
-    sha256 = "ddc03d96684f9226b8a787cdb71488417b53ab5ea8fdb1dac946cb9431cc8bff",
-    size_bytes = 126820,
-    strip_prefix = "hyper-util-0.1.21",
-    urls = ["https://static.crates.io/crates/hyper-util/0.1.21/download"],
+    name = "hyper-util-0.1.23.crate",
+    sha256 = "3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c89977614a2a7",
+    size_bytes = 137879,
+    strip_prefix = "hyper-util-0.1.23",
+    urls = ["https://static.crates.io/crates/hyper-util/0.1.23/download"],
     visibility = [],
 )
 
 cargo.rust_library(
     name = "hyper-util-0.1",
-    srcs = [":hyper-util-0.1.21.crate"],
+    srcs = [":hyper-util-0.1.23.crate"],
     crate = "hyper_util",
-    crate_root = "hyper-util-0.1.21.crate/src/lib.rs",
+    crate_root = "hyper-util-0.1.23.crate/src/lib.rs",
     edition = "2024",
     env = {
         "CARGO_BIN_NAME": "hyper_util",
         "CARGO_CRATE_NAME": "hyper_util",
-        "CARGO_MANIFEST_DIR": "hyper-util-0.1.21.crate",
+        "CARGO_MANIFEST_DIR": "hyper-util-0.1.23.crate",
         "CARGO_PKG_AUTHORS": "Sean McArthur <sean@seanmonstar.com>",
         "CARGO_PKG_DESCRIPTION": "hyper utilities",
         "CARGO_PKG_HOMEPAGE": "https://hyper.rs",
@@ -2991,10 +3006,10 @@ cargo.rust_library(
         "CARGO_PKG_README": "README.md",
         "CARGO_PKG_REPOSITORY": "https://github.com/hyperium/hyper-util",
         "CARGO_PKG_RUST_VERSION": "1.85",
-        "CARGO_PKG_VERSION": "0.1.21",
+        "CARGO_PKG_VERSION": "0.1.23",
         "CARGO_PKG_VERSION_MAJOR": "0",
         "CARGO_PKG_VERSION_MINOR": "1",
-        "CARGO_PKG_VERSION_PATCH": "21",
+        "CARGO_PKG_VERSION_PATCH": "23",
         "CARGO_PKG_VERSION_PRE": "",
     },
     features = [
@@ -3022,6 +3037,7 @@ cargo.rust_library(
         ":percent-encoding-2",
         ":pin-project-lite-0.2",
         ":socket2-0.6",
+        ":sync_wrapper-1",
         ":tokio-1",
         ":tower-service-0.3",
         ":tracing-0.1",
@@ -5439,100 +5455,29 @@ cargo.rust_library(
 
 alias(
     name = "reqwest",
-    actual = ":reqwest-0.12",
+    actual = ":reqwest-0.13",
     visibility = ["PUBLIC"],
 )
 
 http_archive(
-    name = "reqwest-0.12.28.crate",
-    sha256 = "eddd3ca559203180a307f12d114c268abf583f59b03cb906fd0b3ff8646c1147",
-    size_bytes = 157031,
-    strip_prefix = "reqwest-0.12.28",
-    urls = ["https://static.crates.io/crates/reqwest/0.12.28/download"],
-    visibility = [],
-)
-
-cargo.rust_library(
-    name = "reqwest-0.12",
-    srcs = [":reqwest-0.12.28.crate"],
-    crate = "reqwest",
-    crate_root = "reqwest-0.12.28.crate/src/lib.rs",
-    edition = "2021",
-    env = {
-        "CARGO_BIN_NAME": "reqwest",
-        "CARGO_CRATE_NAME": "reqwest",
-        "CARGO_MANIFEST_DIR": "reqwest-0.12.28.crate",
-        "CARGO_PKG_AUTHORS": "Sean McArthur <sean@seanmonstar.com>",
-        "CARGO_PKG_DESCRIPTION": "higher level HTTP client library",
-        "CARGO_PKG_HOMEPAGE": "",
-        "CARGO_PKG_NAME": "reqwest",
-        "CARGO_PKG_README": "README.md",
-        "CARGO_PKG_REPOSITORY": "https://github.com/seanmonstar/reqwest",
-        "CARGO_PKG_RUST_VERSION": "1.64.0",
-        "CARGO_PKG_VERSION": "0.12.28",
-        "CARGO_PKG_VERSION_MAJOR": "0",
-        "CARGO_PKG_VERSION_MINOR": "12",
-        "CARGO_PKG_VERSION_PATCH": "28",
-        "CARGO_PKG_VERSION_PRE": "",
-    },
-    features = [
-        "__rustls",
-        "__rustls-ring",
-        "__tls",
-        "json",
-        "rustls-tls",
-        "rustls-tls-webpki-roots",
-        "rustls-tls-webpki-roots-no-provider",
-    ],
-    visibility = [],
-    deps = [
-        ":base64-0.22",
-        ":bytes-1",
-        ":futures-core-0.3",
-        ":http-1",
-        ":http-body-1",
-        ":http-body-util-0.1",
-        ":hyper-1",
-        ":hyper-rustls-0.27",
-        ":hyper-util-0.1",
-        ":log-0.4",
-        ":percent-encoding-2",
-        ":pin-project-lite-0.2",
-        ":rustls-0.23",
-        ":rustls-pki-types-1",
-        ":serde-1",
-        ":serde_json-1",
-        ":serde_urlencoded-0.7",
-        ":sync_wrapper-1",
-        ":tokio-1",
-        ":tokio-rustls-0.26",
-        ":tower-0.5",
-        ":tower-http-0.6",
-        ":tower-service-0.3",
-        ":url-2",
-        ":webpki-roots-1",
-    ],
-)
-
-http_archive(
-    name = "reqwest-0.13.5.crate",
-    sha256 = "16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029",
-    size_bytes = 160871,
-    strip_prefix = "reqwest-0.13.5",
-    urls = ["https://static.crates.io/crates/reqwest/0.13.5/download"],
+    name = "reqwest-0.13.6.crate",
+    sha256 = "0e0653e9e1f72c9407e6ce9b60f1b71b1a8a1d73ad6ba82a8060205ac785ebe6",
+    size_bytes = 164597,
+    strip_prefix = "reqwest-0.13.6",
+    urls = ["https://static.crates.io/crates/reqwest/0.13.6/download"],
     visibility = [],
 )
 
 cargo.rust_library(
     name = "reqwest-0.13",
-    srcs = [":reqwest-0.13.5.crate"],
+    srcs = [":reqwest-0.13.6.crate"],
     crate = "reqwest",
-    crate_root = "reqwest-0.13.5.crate/src/lib.rs",
+    crate_root = "reqwest-0.13.6.crate/src/lib.rs",
     edition = "2021",
     env = {
         "CARGO_BIN_NAME": "reqwest",
         "CARGO_CRATE_NAME": "reqwest",
-        "CARGO_MANIFEST_DIR": "reqwest-0.13.5.crate",
+        "CARGO_MANIFEST_DIR": "reqwest-0.13.6.crate",
         "CARGO_PKG_AUTHORS": "Sean McArthur <sean@seanmonstar.com>",
         "CARGO_PKG_DESCRIPTION": "higher level HTTP client library",
         "CARGO_PKG_HOMEPAGE": "",
@@ -5540,17 +5485,19 @@ cargo.rust_library(
         "CARGO_PKG_README": "README.md",
         "CARGO_PKG_REPOSITORY": "https://github.com/seanmonstar/reqwest",
         "CARGO_PKG_RUST_VERSION": "1.85.0",
-        "CARGO_PKG_VERSION": "0.13.5",
+        "CARGO_PKG_VERSION": "0.13.6",
         "CARGO_PKG_VERSION_MAJOR": "0",
         "CARGO_PKG_VERSION_MINOR": "13",
-        "CARGO_PKG_VERSION_PATCH": "5",
+        "CARGO_PKG_VERSION_PATCH": "6",
         "CARGO_PKG_VERSION_PRE": "",
     },
     features = [
         "__rustls",
         "__rustls-aws-lc-rs",
         "__tls",
+        "form",
         "json",
+        "query",
         "rustls",
         "stream",
     ],
@@ -5574,132 +5521,16 @@ cargo.rust_library(
         ":rustls-platform-verifier-0.6",
         ":serde-1",
         ":serde_json-1",
+        ":serde_urlencoded-0.7",
         ":sync_wrapper-1",
         ":tokio-1",
         ":tokio-rustls-0.26",
         ":tokio-util-0.7",
         ":tower-0.5",
-        ":tower-http-0.6",
+        ":tower-http-0.7",
         ":tower-service-0.3",
         ":url-2",
     ],
-)
-
-http_archive(
-    name = "ring-0.17.14.crate",
-    sha256 = "a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7",
-    size_bytes = 1502610,
-    strip_prefix = "ring-0.17.14",
-    urls = ["https://static.crates.io/crates/ring/0.17.14/download"],
-    visibility = [],
-)
-
-cargo.rust_library(
-    name = "ring-0.17",
-    srcs = [":ring-0.17.14.crate"],
-    crate = "ring",
-    crate_root = "ring-0.17.14.crate/src/lib.rs",
-    edition = "2021",
-    env = {
-        "CARGO_BIN_NAME": "ring",
-        "CARGO_CRATE_NAME": "ring",
-        "CARGO_MANIFEST_DIR": "ring-0.17.14.crate",
-        "CARGO_PKG_AUTHORS": "",
-        "CARGO_PKG_DESCRIPTION": "An experiment.",
-        "CARGO_PKG_HOMEPAGE": "",
-        "CARGO_PKG_NAME": "ring",
-        "CARGO_PKG_README": "README.md",
-        "CARGO_PKG_REPOSITORY": "https://github.com/briansmith/ring",
-        "CARGO_PKG_RUST_VERSION": "1.66.0",
-        "CARGO_PKG_VERSION": "0.17.14",
-        "CARGO_PKG_VERSION_MAJOR": "0",
-        "CARGO_PKG_VERSION_MINOR": "17",
-        "CARGO_PKG_VERSION_PATCH": "14",
-        "CARGO_PKG_VERSION_PRE": "",
-        "OUT_DIR": "$(location :ring-0.17-build-script-run[out_dir])",
-    },
-    features = [
-        "alloc",
-        "default",
-        "dev_urandom_fallback",
-    ],
-    platform = {
-        "linux-arm64": dict(
-            deps = [":libc-0.2"],
-        ),
-        "macos-arm64": dict(
-            deps = [":libc-0.2"],
-        ),
-    },
-    rustc_flags = ["@$(location :ring-0.17-build-script-run[rustc_flags])"],
-    visibility = [],
-    deps = [
-        ":cfg-if-1",
-        ":getrandom-0.2",
-        ":untrusted-0.9",
-    ],
-)
-
-cargo.rust_binary(
-    name = "ring-0.17-build-script-build",
-    srcs = [":ring-0.17.14.crate"],
-    crate = "build_script_build",
-    crate_root = "ring-0.17.14.crate/build.rs",
-    edition = "2021",
-    env = {
-        "CARGO_BIN_NAME": "build-script-build",
-        "CARGO_CRATE_NAME": "build_script_build",
-        "CARGO_MANIFEST_DIR": "ring-0.17.14.crate",
-        "CARGO_PKG_AUTHORS": "",
-        "CARGO_PKG_DESCRIPTION": "An experiment.",
-        "CARGO_PKG_HOMEPAGE": "",
-        "CARGO_PKG_NAME": "ring",
-        "CARGO_PKG_README": "README.md",
-        "CARGO_PKG_REPOSITORY": "https://github.com/briansmith/ring",
-        "CARGO_PKG_RUST_VERSION": "1.66.0",
-        "CARGO_PKG_VERSION": "0.17.14",
-        "CARGO_PKG_VERSION_MAJOR": "0",
-        "CARGO_PKG_VERSION_MINOR": "17",
-        "CARGO_PKG_VERSION_PATCH": "14",
-        "CARGO_PKG_VERSION_PRE": "",
-    },
-    features = [
-        "alloc",
-        "default",
-        "dev_urandom_fallback",
-    ],
-    visibility = [],
-    deps = [":cc-1"],
-)
-
-buildscript_run(
-    name = "ring-0.17-build-script-run",
-    package_name = "ring",
-    buildscript_rule = ":ring-0.17-build-script-build",
-    env = {
-        "CARGO_MANIFEST_LINKS": "ring_core_0_17_14_",
-        "CARGO_PKG_AUTHORS": "",
-        "CARGO_PKG_DESCRIPTION": "An experiment.",
-        "CARGO_PKG_HOMEPAGE": "",
-        "CARGO_PKG_README": "README.md",
-        "CARGO_PKG_REPOSITORY": "https://github.com/briansmith/ring",
-        "CARGO_PKG_RUST_VERSION": "1.66.0",
-        "CARGO_PKG_VERSION_MAJOR": "0",
-        "CARGO_PKG_VERSION_MINOR": "17",
-        "CARGO_PKG_VERSION_PATCH": "14",
-        "CARGO_PKG_VERSION_PRE": "",
-        "DEBUG": "false",
-        "OPT_LEVEL": read_root_config("desk", "build_script_opt_level", "0"),
-        "PROFILE": read_root_config("desk", "build_script_profile", "debug"),
-    },
-    features = [
-        "alloc",
-        "default",
-        "dev_urandom_fallback",
-    ],
-    rustc_link_lib = True,
-    rustc_link_search = True,
-    version = "0.17.14",
 )
 
 alias(
@@ -5887,7 +5718,6 @@ cargo.rust_library(
     features = [
         "aws-lc-rs",
         "aws_lc_rs",
-        "ring",
         "std",
         "tls12",
     ],
@@ -5899,7 +5729,6 @@ cargo.rust_library(
     deps = [
         ":aws-lc-rs-1",
         ":once_cell-1",
-        ":ring-0.17",
         ":rustls-webpki-0.103",
         ":subtle-2",
         ":zeroize-1",
@@ -5932,7 +5761,6 @@ cargo.rust_binary(
     features = [
         "aws-lc-rs",
         "aws_lc_rs",
-        "ring",
         "std",
         "tls12",
     ],
@@ -5961,7 +5789,6 @@ buildscript_run(
     features = [
         "aws-lc-rs",
         "aws_lc_rs",
-        "ring",
         "std",
         "tls12",
     ],
@@ -6160,7 +5987,6 @@ cargo.rust_library(
     features = [
         "alloc",
         "aws-lc-rs",
-        "ring",
         "std",
     ],
     named_deps = {
@@ -6169,30 +5995,29 @@ cargo.rust_library(
     visibility = [],
     deps = [
         ":aws-lc-rs-1",
-        ":ring-0.17",
         ":untrusted-0.9",
     ],
 )
 
 http_archive(
-    name = "ryu-1.0.23.crate",
-    sha256 = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f",
-    size_bytes = 52823,
-    strip_prefix = "ryu-1.0.23",
-    urls = ["https://static.crates.io/crates/ryu/1.0.23/download"],
+    name = "ryu-1.0.24.crate",
+    sha256 = "a0b8895c1ea5a2cc23198273983716ed391a85079b6e38dc29fcbe4a9e4afe94",
+    size_bytes = 51634,
+    strip_prefix = "ryu-1.0.24",
+    urls = ["https://static.crates.io/crates/ryu/1.0.24/download"],
     visibility = [],
 )
 
 cargo.rust_library(
     name = "ryu-1",
-    srcs = [":ryu-1.0.23.crate"],
+    srcs = [":ryu-1.0.24.crate"],
     crate = "ryu",
-    crate_root = "ryu-1.0.23.crate/src/lib.rs",
+    crate_root = "ryu-1.0.24.crate/src/lib.rs",
     edition = "2021",
     env = {
         "CARGO_BIN_NAME": "ryu",
         "CARGO_CRATE_NAME": "ryu",
-        "CARGO_MANIFEST_DIR": "ryu-1.0.23.crate",
+        "CARGO_MANIFEST_DIR": "ryu-1.0.24.crate",
         "CARGO_PKG_AUTHORS": "David Tolnay <dtolnay@gmail.com>",
         "CARGO_PKG_DESCRIPTION": "Fast floating point to string conversion",
         "CARGO_PKG_HOMEPAGE": "",
@@ -6200,10 +6025,10 @@ cargo.rust_library(
         "CARGO_PKG_README": "README.md",
         "CARGO_PKG_REPOSITORY": "https://github.com/dtolnay/ryu",
         "CARGO_PKG_RUST_VERSION": "1.71",
-        "CARGO_PKG_VERSION": "1.0.23",
+        "CARGO_PKG_VERSION": "1.0.24",
         "CARGO_PKG_VERSION_MAJOR": "1",
         "CARGO_PKG_VERSION_MINOR": "0",
-        "CARGO_PKG_VERSION_PATCH": "23",
+        "CARGO_PKG_VERSION_PATCH": "24",
         "CARGO_PKG_VERSION_PRE": "",
     },
     visibility = [],
@@ -6954,52 +6779,8 @@ cargo.rust_library(
 
 alias(
     name = "sha2",
-    actual = ":sha2-0.10",
+    actual = ":sha2-0.11",
     visibility = ["PUBLIC"],
-)
-
-http_archive(
-    name = "sha2-0.10.9.crate",
-    sha256 = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
-    size_bytes = 29271,
-    strip_prefix = "sha2-0.10.9",
-    urls = ["https://static.crates.io/crates/sha2/0.10.9/download"],
-    visibility = [],
-)
-
-cargo.rust_library(
-    name = "sha2-0.10",
-    srcs = [":sha2-0.10.9.crate"],
-    crate = "sha2",
-    crate_root = "sha2-0.10.9.crate/src/lib.rs",
-    edition = "2018",
-    env = {
-        "CARGO_BIN_NAME": "sha2",
-        "CARGO_CRATE_NAME": "sha2",
-        "CARGO_MANIFEST_DIR": "sha2-0.10.9.crate",
-        "CARGO_PKG_AUTHORS": "RustCrypto Developers",
-        "CARGO_PKG_DESCRIPTION": "Pure Rust implementation of the SHA-2 hash function family\nincluding SHA-224, SHA-256, SHA-384, and SHA-512.\n",
-        "CARGO_PKG_HOMEPAGE": "",
-        "CARGO_PKG_NAME": "sha2",
-        "CARGO_PKG_README": "README.md",
-        "CARGO_PKG_REPOSITORY": "https://github.com/RustCrypto/hashes",
-        "CARGO_PKG_RUST_VERSION": "",
-        "CARGO_PKG_VERSION": "0.10.9",
-        "CARGO_PKG_VERSION_MAJOR": "0",
-        "CARGO_PKG_VERSION_MINOR": "10",
-        "CARGO_PKG_VERSION_PATCH": "9",
-        "CARGO_PKG_VERSION_PRE": "",
-    },
-    features = [
-        "default",
-        "std",
-    ],
-    visibility = [],
-    deps = [
-        ":cfg-if-1",
-        ":cpufeatures-0.2",
-        ":digest-0.10",
-    ],
 )
 
 http_archive(
@@ -8215,7 +7996,6 @@ cargo.rust_library(
     features = [
         "aws-lc-rs",
         "aws_lc_rs",
-        "ring",
         "tls12",
     ],
     visibility = [],
@@ -8387,35 +8167,35 @@ cargo.rust_library(
 )
 
 http_archive(
-    name = "tower-http-0.6.11.crate",
-    sha256 = "4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840",
-    size_bytes = 156773,
-    strip_prefix = "tower-http-0.6.11",
-    urls = ["https://static.crates.io/crates/tower-http/0.6.11/download"],
+    name = "tower-http-0.7.1.crate",
+    sha256 = "08a05a66a4fdd61cbbe0a1d755ffe0ca6aba159dd4820936a0ff8a8278245b9c",
+    size_bytes = 197180,
+    strip_prefix = "tower-http-0.7.1",
+    urls = ["https://static.crates.io/crates/tower-http/0.7.1/download"],
     visibility = [],
 )
 
 cargo.rust_library(
-    name = "tower-http-0.6",
-    srcs = [":tower-http-0.6.11.crate"],
+    name = "tower-http-0.7",
+    srcs = [":tower-http-0.7.1.crate"],
     crate = "tower_http",
-    crate_root = "tower-http-0.6.11.crate/src/lib.rs",
+    crate_root = "tower-http-0.7.1.crate/src/lib.rs",
     edition = "2018",
     env = {
         "CARGO_BIN_NAME": "tower_http",
         "CARGO_CRATE_NAME": "tower_http",
-        "CARGO_MANIFEST_DIR": "tower-http-0.6.11.crate",
+        "CARGO_MANIFEST_DIR": "tower-http-0.7.1.crate",
         "CARGO_PKG_AUTHORS": "Tower Maintainers <team@tower-rs.com>",
         "CARGO_PKG_DESCRIPTION": "Tower middleware and utilities for HTTP clients and servers",
         "CARGO_PKG_HOMEPAGE": "https://github.com/tower-rs/tower-http",
         "CARGO_PKG_NAME": "tower-http",
         "CARGO_PKG_README": "README.md",
         "CARGO_PKG_REPOSITORY": "https://github.com/tower-rs/tower-http",
-        "CARGO_PKG_RUST_VERSION": "1.64",
-        "CARGO_PKG_VERSION": "0.6.11",
+        "CARGO_PKG_RUST_VERSION": "1.65",
+        "CARGO_PKG_VERSION": "0.7.1",
         "CARGO_PKG_VERSION_MAJOR": "0",
-        "CARGO_PKG_VERSION_MINOR": "6",
-        "CARGO_PKG_VERSION_PATCH": "11",
+        "CARGO_PKG_VERSION_MINOR": "7",
+        "CARGO_PKG_VERSION_PATCH": "1",
         "CARGO_PKG_VERSION_PRE": "",
     },
     features = [
@@ -8430,6 +8210,7 @@ cargo.rust_library(
         ":futures-util-0.3",
         ":http-1",
         ":http-body-1",
+        ":percent-encoding-2",
         ":pin-project-lite-0.2",
         ":tower-0.5",
         ":tower-layer-0.3",
@@ -9282,44 +9063,6 @@ cargo.rust_library(
     },
     visibility = [],
     deps = [":try-lock-0.2"],
-)
-
-http_archive(
-    name = "webpki-roots-1.0.12.crate",
-    sha256 = "7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297",
-    size_bytes = 200391,
-    strip_prefix = "webpki-roots-1.0.12",
-    urls = ["https://static.crates.io/crates/webpki-roots/1.0.12/download"],
-    visibility = [],
-)
-
-cargo.rust_library(
-    name = "webpki-roots-1",
-    srcs = [":webpki-roots-1.0.12.crate"],
-    crate = "webpki_roots",
-    crate_root = "webpki-roots-1.0.12.crate/src/lib.rs",
-    edition = "2021",
-    env = {
-        "CARGO_BIN_NAME": "webpki_roots",
-        "CARGO_CRATE_NAME": "webpki_roots",
-        "CARGO_MANIFEST_DIR": "webpki-roots-1.0.12.crate",
-        "CARGO_PKG_AUTHORS": "",
-        "CARGO_PKG_DESCRIPTION": "Mozilla's CA root certificates for use with webpki",
-        "CARGO_PKG_HOMEPAGE": "https://github.com/rustls/webpki-roots",
-        "CARGO_PKG_NAME": "webpki-roots",
-        "CARGO_PKG_README": "README.md",
-        "CARGO_PKG_REPOSITORY": "https://github.com/rustls/webpki-roots",
-        "CARGO_PKG_RUST_VERSION": "1.71",
-        "CARGO_PKG_VERSION": "1.0.12",
-        "CARGO_PKG_VERSION_MAJOR": "1",
-        "CARGO_PKG_VERSION_MINOR": "0",
-        "CARGO_PKG_VERSION_PATCH": "12",
-        "CARGO_PKG_VERSION_PRE": "",
-    },
-    named_deps = {
-        "pki_types": ":rustls-pki-types-1",
-    },
-    visibility = [],
 )
 
 http_archive(
